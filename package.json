@@ -44,10 +44,10 @@
     "export:demo": "node ./packages/cli/dist/bin.js export ./examples/10inch-homelab/rack.yaml --out-dir ./examples/10inch-homelab"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "happy-dom": "^21.0.4",
     "typescript": "^5.7.2",
-    "vitest": "^5.1.0",
+    "vitest": "^5.1.2",
     "zod": "^4.6.7"
   },
   "mcpName": "io.github.itAlex240/rack-architect-mcp"
