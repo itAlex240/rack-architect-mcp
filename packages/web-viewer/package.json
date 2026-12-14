@@ -1,6 +1,6 @@
 {
   "name": "@rack-mcp/web-viewer",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "license": "MIT",
   "description": "Interactive React 19 + Three.js 3D Digital Twin, 2D SVG CAD Inspector, Hardware Catalog & Cable Patch Builder, BOM/3D-Print Hub, and W3C WebMCP integration.",
   "type": "module",
@@ -37,14 +37,14 @@
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",
-    "@types/react": "^19.0.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.0.0",
     "@types/three": "^0.187.0",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^31.0.1",
     "typescript": "^5.7.2",
-    "vite": "^8.3.8",
-    "webmcp-types": "^0.1.11"
+    "vite": "^8.4.1",
+    "webmcp-types": "^0.2.1"
   },
   "mcpName": "io.github.itAlex240/rack-architect-mcp"
 }

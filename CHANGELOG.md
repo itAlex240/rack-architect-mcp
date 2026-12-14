@@ -5,6 +5,18 @@ All notable changes to **RackArchitect MCP (`@rack-mcp/*`)** are documented in t
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - 2026-12-14
+
+### Security, Dependencies & Test Reliability
+- **Transitive `cross-spawn` CVE Remediation (`CVE-2026-137197` / `CVE-2026-137198`):** Added `cross-spawn: ">=7.1.2"` override in `pnpm-workspace.yaml` and updated `pnpm-lock.yaml`, resolving both High-severity Dependabot advisories (`GHSA-w3gc-668g-rf8f` & `GHSA-m6qr-m48x-3xhh`) under `@modelcontextprotocol/sdk` and `@react-three/drei`.
+- **Dependency Maintenance:** Updated `ws` (`^8.23.1`), `vite` (`^8.4.1`), `@vitejs/plugin-react` (`^6.3.1`), `vitest` (`^5.1.2`), `@types/node` (`^26.6.11`), `@types/react` (`^19.3.3`), and `webmcp-types` (`^0.2.1`), superseding Dependabot PRs `#20`, `#21`, and `#22`.
+- **Calendar-Independent Telemetry Test (`packages/mcp-server/test/telemetry-tracker.test.ts`):** Replaced the hardcoded October 2026 timestamp (`Date.UTC(2026, 9, 29, 12, 0, 0)`) with a dynamic UTC-noon anchor based on the current date so checkpoint reload tests never prune fixtures after 30 days.
+
+### 🇩🇪 Zusammenfassung (Deutsch)
+- **Behebung der `cross-spawn`-CVEs (`CVE-2026-137197` & `CVE-2026-137198`):** Transitive Absicherung auf `cross-spawn >= 7.1.2` über `pnpm-workspace.yaml` & `pnpm-lock.yaml` (schließt beide High-Severity-Dependabot-Alerts `#21` und `#22`).
+- **Dependency-Updates:** Aktualisierung von `ws` (`8.23.1`), `vite` (`8.4.1`), `@vitejs/plugin-react` (`6.3.1`), `vitest` (`5.1.2`), `@types/node` (`26.6.11`), `@types/react` (`19.3.3`) und `webmcp-types` (`0.2.1`) aus den Dependabot-PRs `#20`–`#22`.
+- **Zeitunabhängiger Telemetrie-Test (`telemetry-tracker.test.ts`):** Fix eines fest einprogrammierten Oktober-Datums, das nach 30 Tagen alle CI-Läufe der Dependabot-PRs fehlschlagen ließ.
+
 ## [1.0.2] - 2026-11-24
 
 ### Performance Optimizations (`@rack-mcp/web-viewer`)

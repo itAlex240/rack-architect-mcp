@@ -37,7 +37,8 @@ describe('@rack-mcp/mcp-server Telemetry, AI-Client Classification & Protected P
     tempDirs.push(tmpDir);
     const checkpointFile = path.join(tmpDir, 'telemetry.json');
 
-    const baseNow = Date.UTC(2026, 9, 29, 12, 0, 0);
+    const now = new Date();
+    const baseNow = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 12, 0, 0);
     const twoDaysAgo = baseNow - 2 * 86_400_000;
     const fifteenDaysAgo = baseNow - 15 * 86_400_000;
 

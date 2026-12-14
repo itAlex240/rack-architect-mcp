@@ -1,10 +1,15 @@
-# 🗄️ RackArchitect MCP — Release Archive (`v0.1.0` – `v0.10.0`)
+# 🗄️ RackArchitect MCP — Release Archive (`v0.1.0` – `v1.0.0`)
 
 To keep the [GitHub Releases page](https://github.com/itAlex240/rack-architect-mcp/releases) clean and readable, only the **3 most recent releases** are kept active on the Releases feed. All earlier releases and their highlights are archived here (**English first, followed by the German version below**) and in full technical detail in [`CHANGELOG.md`](../CHANGELOG.md). Every historical Git tag remains permanently available under [GitHub Tags](https://github.com/itAlex240/rack-architect-mcp/tags).
 
 ---
 
-## 🇬🇧 English Release Archive (`v0.1.0` – `v0.10.0`)
+## 🇬🇧 English Release Archive (`v0.1.0` – `v1.0.0`)
+
+### 🏆 `v1.0.x` Series — Rack Optimizer, Build Book, 101 Blueprints & CI Suite
+
+- **[`v1.0.0`](https://github.com/itAlex240/rack-architect-mcp/tree/v1.0.0) (2026-11-24) — Deterministic Rack Optimizer (`optimize_rack`), Printable Build Book (`PDF / Print`), 101 Blueprints, 3D Print-Bed Overlay & CI/Schema CLI:**
+  - Added `optimizeRackLayout()` and the 13th MCP tool `optimize_rack` (plus 1-click **`Optimize`** button in `TopNavBar`), self-contained A4/Letter **`Build Book (PDF / Print)`** (`generateBuildBookHtml` & `GET /api/export/build-book.html`), interactive **`StlPreview3D`** print-bed presets (`256×256` Bambu, `250×210` Prusa MK4, `220×220` Ender 3, `180×180` A1 mini) with live fit badge, expanded the validated catalog from `73` to **`101`** blueprints (`32` 10", `29` 19", `8` 6", `14` carriers, `18` sub-modules), and shipped `rack-mcp schema`, `rack-mcp validate --ci`, `schemas/rack.schema.json`, and `.github/actions/validate-rack`.
 
 ### 🔗 `v0.10.x` Series — Short Share Links & Client URL Compression
 
@@ -131,7 +136,12 @@ To keep the [GitHub Releases page](https://github.com/itAlex240/rack-architect-m
 
 ---
 
-## 🇩🇪 Deutsches Release-Archiv (`v0.1.0` – `v0.10.0`)
+## 🇩🇪 Deutsches Release-Archiv (`v0.1.0` – `v1.0.0`)
+
+### 🏆 Serie `v1.0.x` — Rack-Auto-Optimizer, Build Book, 101 Blueprints & CI-Suite
+
+- **[`v1.0.0`](https://github.com/itAlex240/rack-architect-mcp/tree/v1.0.0) (2026-11-24) — Deterministischer Rack-Auto-Optimizer (`optimize_rack`), Build Book (`PDF / Print`), 101 Blueprints, 3D-Druckbett-Overlay & CI/Schema-CLI:**
+  - Neues 13. MCP-Tool `optimize_rack` (samt 1-Klick-Button **`Optimize`** in der oberen Leiste für kollisionsfreie HEs, `CoG < 0.50`, Kabelportale & kürzeste Kabelwege), druckfertiges A4/Letter-**`Build Book (PDF / Print)`** (`generateBuildBookHtml` & `GET /api/export/build-book.html`), interaktives **3D-Druckbett-Overlay** in `StlPreview3D` (`256×256` Bambu, `250×210` Prusa MK4, `220×220` Ender 3, `180×180` A1 mini inkl. Fit-Badge), Katalog-Ausbau von `73` auf **`101`** validierte Blueprints sowie `rack-mcp schema`, `rack-mcp validate --ci`, `schemas/rack.schema.json` und die `validate-rack` GitHub Action.
 
 ### 🔗 Serie `v0.10.x` — Kurze Share-Links & Client-URL-Kompression
 
