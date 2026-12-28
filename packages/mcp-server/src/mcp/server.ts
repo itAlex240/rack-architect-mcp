@@ -50,7 +50,7 @@ export interface RackMcpServerInstance {
   close(): Promise<void>;
 }
 
-export const RACK_MCP_SERVER_VERSION = '1.0.3';
+export const RACK_MCP_SERVER_VERSION = '1.0.4';
 
 export interface McpToolExecutionEvent {
   readonly toolName: string;

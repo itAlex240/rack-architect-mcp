@@ -5,6 +5,16 @@ All notable changes to **RackArchitect MCP (`@rack-mcp/*`)** are documented in t
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4] - 2026-12-28
+
+### Security & Dependencies
+- **Transitive `hono` CVE Remediation (`CVE-2026-154431` / `GHSA-fchq-xxfc-3c5m`):** Pinned `hono: "^4.13.26"` in `pnpm-workspace.yaml` and updated `pnpm-lock.yaml`, resolving Dependabot Alert `#23` under `@modelcontextprotocol/sdk`.
+- **Dependency Maintenance:** Merged Dependabot production updates (`@modelcontextprotocol/sdk` `1.32.3`, `three` `0.188.0`, `ws`) and folded in dev-dependency updates (`vite` `^8.4.6`, `@vitejs/plugin-react` `^6.4.0`, `jsdom` `^31.3.0`, `@types/react` `^19.3.4`, superseding PR `#26`).
+
+### 🇩🇪 Zusammenfassung (Deutsch)
+- **Behebung der `hono`-CVE (`CVE-2026-154431`):** Transitive Absicherung auf `hono ^4.13.26` über `pnpm-workspace.yaml` & `pnpm-lock.yaml` (schließt Dependabot Alert `#23`).
+- **Dependency-Updates:** Merge der Produktions-Updates aus PR `#27` (`@modelcontextprotocol/sdk 1.32.3`, `three 0.188.0`, `ws`) sowie Übernahme der Dev-Updates aus PR `#26` (`vite ^8.4.6`, `@vitejs/plugin-react ^6.4.0`, `jsdom ^31.3.0`, `@types/react ^19.3.4`).
+
 ## [1.0.3] - 2026-12-14
 
 ### Security, Dependencies & Test Reliability

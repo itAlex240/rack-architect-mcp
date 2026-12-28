@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🏗️ RackArchitect MCP `v1.0.3` — 3D/2D Rack Planner, Hosted Remote MCP (`mcp.rackarchitect.dev`), CAD Blueprints & 3D-Print Package (`.STL`)
+# 🏗️ RackArchitect MCP `v1.0.4` — 3D/2D Rack Planner, Hosted Remote MCP (`mcp.rackarchitect.dev`), CAD Blueprints & 3D-Print Package (`.STL`)
 
-**Welcome to RackArchitect MCP `v1.0.3`!**  
+**Welcome to RackArchitect MCP `v1.0.4`!**  
 Whether you are a **complete beginner with zero coding experience** who just wants to plan a compact 10-inch mini-rack or 19-inch server rack in your browser and 3D-print custom modular brackets, or an **AI / DevOps engineer** orchestrating racks via our **zero-install Hosted Remote MCP endpoint (`https://mcp.rackarchitect.dev/mcp`)** — everything is explained step by step below (**English first, followed by the full German version / Deutsche Version weiter unten**).
 
 <p align="center">
@@ -11,15 +11,17 @@ Whether you are a **complete beginner with zero coding experience** who just wan
   </a>
 </p>
 
-> **✨ What's New in the Last 3 Releases (`v1.0.1` – `v1.0.3`):**
-> - **Transitive `cross-spawn` CVE Fix, Dependency Updates & Calendar-Safe Telemetry Test (`v1.0.3`):** Pinned `cross-spawn >= 7.1.2` in `pnpm-workspace.yaml` & `pnpm-lock.yaml` to close High-severity Dependabot alerts `#21` (`CVE-2026-137198`) and `#22` (`CVE-2026-137197`), updated `ws 8.23.1`, `vite 8.4.1`, `vitest 5.1.2`, `@vitejs/plugin-react 6.3.1`, `@types/node 26.6.11`, `@types/react 19.3.3`, and `webmcp-types 0.2.1`, and fixed the 30-day date drift in `telemetry-tracker.test.ts`.
+> **✨ What's New in the Last 3 Releases (`v1.0.2` – `v1.0.4`):**
+> - **Transitive `hono` CVE Fix & Grouped Dependency Updates (`v1.0.4`):** Pinned `hono ^4.13.26` in `pnpm-workspace.yaml` & `pnpm-lock.yaml` to close Dependabot Alert `#23` (`CVE-2026-154431`), merged production updates (`@modelcontextprotocol/sdk 1.32.3`, `three 0.188.0`, `ws`), and updated `vite ^8.4.6`, `@vitejs/plugin-react ^6.4.0`, `jsdom ^31.3.0`, and `@types/react ^19.3.4`.
+> - **Transitive `cross-spawn` CVE Fix, Dependency Updates & Calendar-Safe Telemetry Test (`v1.0.3`):** Pinned `cross-spawn ^7.1.2` in `pnpm-workspace.yaml` & `pnpm-lock.yaml` to close High-severity Dependabot alerts `#21` (`CVE-2026-137198`) and `#22` (`CVE-2026-137197`), updated `ws 8.23.2`, `vite 8.4.2`, `vitest 5.1.2`, `@vitejs/plugin-react 6.3.1`, `@types/node 26.6.12`, `@types/react 19.3.3`, and `webmcp-types 0.2.1`, and fixed the 30-day date drift in `telemetry-tracker.test.ts`.
 > - **3D/Frontend Performance Upgrade — GPU Leak Fix, `frameloop="demand"`, Lazy Exports & Code-Splitting (`v1.0.2`):** Added WebGL `TubeGeometry.dispose()` cleanup and ~50% lighter 3D cable segments in `CableTube3D` & `ExternalBuildingDrops3D`, switched `RackSceneCanvas` & `StlPreview3D` to `frameloop="demand"` + `dpr={[1, 2]}` (~0% idle GPU), made all 5 SVG/BOM/Label exports lazy per active tab in `useRackState`, and added `React.lazy` tab/drawer splitting + `vendor-catalog`/`vendor-exporters` chunks (shrinking `index-*.js` from `922 KB` to `156 KB` / `38 KB` gzip).
-> - **CodeQL CI Markdown Sanitization Security Fix (`v1.0.1`):** Escaped backslashes (`\\`), ampersands (`&`), and quotes inside `escapeMarkdownCell` (`packages/cli/src/index.ts`) before table pipes and HTML angle brackets to close CodeQL High Alert `#9` (`js/incomplete-sanitization`).
 
 <details>
-<summary>🗄️ <b>View Earlier Releases (v0.1.0 – v1.0.0) in the Release Archive</b></summary>
+<summary>🗄️ <b>View Earlier Releases (v0.1.0 – v1.0.1) in the Release Archive</b></summary>
 
 <br />
+
+- **`v1.0.1`** — Escaped backslashes (`\\`), ampersands (`&`), and quotes inside `escapeMarkdownCell` (`packages/cli/src/index.ts`) before table pipes and HTML angle brackets to close CodeQL High Alert `#9` (`js/incomplete-sanitization`).
 
 - **`v1.0.0`** — Added the 13th MCP tool `optimize_rack` (`optimizeRackLayout` + 1-click **`Optimize`** button in `TopNavBar`), self-contained A4/Letter **`Build Book (PDF / Print)`** (`generateBuildBookHtml` & `GET /api/export/build-book.html`), interactive **`StlPreview3D`** print-bed presets (`256×256` Bambu, `250×210` Prusa MK4, `220×220` Ender 3, `180×180` A1 mini) with live fit badge, expanded the validated catalog from `73` to **`101`** blueprints (`32` 10", `29` 19", `8` 6", `14` carriers, `18` sub-modules), and shipped `rack-mcp schema`, `rack-mcp validate --ci`, `schemas/rack.schema.json`, and the `validate-rack` GitHub Action.
 
@@ -147,18 +149,20 @@ docker run --rm -p 3100:3100 rack-architect-mcp
 
 ## 🇩🇪 Deutsche Version — Release Notes & Einsteiger-Anleitung
 
-**Willkommen beim Release `v1.0.3` von RackArchitect MCP!**  
+**Willkommen beim Release `v1.0.4` von RackArchitect MCP!**  
 Egal ob du **gar nicht programmieren kannst** und einfach nur deinen kleinen Netzwerkschrank / 10-Zoll-Mini-Rack im Browser planen oder eine Halterung auf deinem 3D-Drucker ausdrucken möchtest, oder deinen KI-Assistenten direkt per **Remote-MCP-URL (`https://mcp.rackarchitect.dev/mcp`)** verbindest — hier steht Schritt für Schritt in einfacher Sprache, was du tun musst.
 
-> **✨ Was ist neu in den letzten 3 Versionen (`v1.0.1` – `v1.0.3`):**
-> - **Sicherheitsfix für `cross-spawn`-CVEs, Dependency-Updates & zeitunabhängiger Telemetrie-Test (`v1.0.3`):** Absicherung auf `cross-spawn >= 7.1.2` in `pnpm-workspace.yaml` & `pnpm-lock.yaml` zur Behebung der High-Severity-Dependabot-Alerts `#21` (`CVE-2026-137198`) und `#22` (`CVE-2026-137197`), Updates für `ws 8.23.1`, `vite 8.4.1`, `vitest 5.1.2`, `@vitejs/plugin-react 6.3.1`, `@types/node 26.6.11`, `@types/react 19.3.3` & `webmcp-types 0.2.1` sowie Behebung des 30-Tage-Datum-Drifts in `telemetry-tracker.test.ts`.
+> **✨ Was ist neu in den letzten 3 Versionen (`v1.0.2` – `v1.0.4`):**
+> - **Sicherheitsfix für `hono`-CVE & gruppierte Dependency-Updates (`v1.0.4`):** Absicherung auf `hono ^4.13.26` in `pnpm-workspace.yaml` & `pnpm-lock.yaml` zur Behebung von Dependabot Alert `#23` (`CVE-2026-154431`), Produktions-Updates (`@modelcontextprotocol/sdk 1.32.3`, `three 0.188.0`, `ws`) sowie Dev-Updates (`vite ^8.4.6`, `@vitejs/plugin-react ^6.4.0`, `jsdom ^31.3.0`, `@types/react ^19.3.4`).
+> - **Sicherheitsfix für `cross-spawn`-CVEs, Dependency-Updates & zeitunabhängiger Telemetrie-Test (`v1.0.3`):** Absicherung auf `cross-spawn ^7.1.2` in `pnpm-workspace.yaml` & `pnpm-lock.yaml` zur Behebung der High-Severity-Dependabot-Alerts `#21` (`CVE-2026-137198`) und `#22` (`CVE-2026-137197`), Updates für `ws 8.23.2`, `vite 8.4.2`, `vitest 5.1.2`, `@vitejs/plugin-react 6.3.1`, `@types/node 26.6.12`, `@types/react 19.3.3` & `webmcp-types 0.2.1` sowie Behebung des 30-Tage-Datum-Drifts in `telemetry-tracker.test.ts`.
 > - **3D-/Frontend-Performance-Upgrade — GPU-Leak-Fix, `frameloop="demand"`, Lazy Exporte & Code-Splitting (`v1.0.2`):** Automatisches WebGL-`TubeGeometry.dispose()` und ~50 % leichtere 3D-Kabel in `CableTube3D` & `ExternalBuildingDrops3D`, `frameloop="demand"` + `dpr={[1, 2]}` im 3D-Viewer & STL-Preview (~0 % Leerlauf-GPU-Last), tab-selektive Lazy-Exporte in `useRackState` sowie `React.lazy`-Splitting für `BomAndExportsView`, `SvgPanZoomViewer` und `CatalogBuilderDrawer` (`index-*.js` von `922 KB` auf `156 KB` / `38 KB` gzip reduziert).
-> - **CodeQL-Sicherheitsfix im CLI-Markdown-Report (`v1.0.1`):** Vollständiges Escaping von Backslashes (`\\`), `&` und Anführungszeichen in `escapeMarkdownCell` (`packages/cli/src/index.ts`) vor Tabellen-Pipes und spitzen Klammern zur Behebung von CodeQL High Alert `#9` (`js/incomplete-sanitization`).
 
 <details>
-<summary>🗄️ <b>Ältere Versionen (v0.1.0 – v1.0.0) auf Deutsch anzeigen</b></summary>
+<summary>🗄️ <b>Ältere Versionen (v0.1.0 – v1.0.1) auf Deutsch anzeigen</b></summary>
 
 <br />
+
+- **`v1.0.1`** — Vollständiges Escaping von Backslashes (`\\`), `&` und Anführungszeichen in `escapeMarkdownCell` (`packages/cli/src/index.ts`) vor Tabellen-Pipes und spitzen Klammern zur Behebung von CodeQL High Alert `#9` (`js/incomplete-sanitization`).
 
 - **`v1.0.0`** — Neues 13. MCP-Tool `optimize_rack` (samt 1-Klick-Button **`Optimize`** in der oberen Leiste), druckfertiges A4/Letter-**`Build Book (PDF / Print)`** (`generateBuildBookHtml` & `GET /api/export/build-book.html`), interaktives **3D-Druckbett-Overlay** in `StlPreview3D` (`256×256` Bambu, `250×210` Prusa MK4, `220×220` Ender 3, `180×180` A1 mini inkl. Fit-Badge), Katalog-Ausbau von `73` auf **`101`** validierte Blueprints sowie `rack-mcp schema`, `rack-mcp validate --ci`, `schemas/rack.schema.json` und die `validate-rack` GitHub Action.
 
